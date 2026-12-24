@@ -1,1 +1,1 @@
-{"name":"2차 타이머","short_name":"2차 타이머","start_url":"./","display":"standalone","background_color":"#fffdf5","theme_color":"#fffdf5","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{"name":"2차 타이머","short_name":"2차 타이머","start_url":"./","display":"standalone","background_color":"#fffdf5","theme_color":"#fffdf5","icons":[{"src":"icon-512.png?v=2","sizes":"512x512","type":"image/png"}]}
