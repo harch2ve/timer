@@ -80,5 +80,7 @@ const y=r=>(r+1)*360/(rows.length+1),cols=`style="grid-template-columns:repeat($
 app.innerHTML=top3()+`<h2>🪜 동물 친구를 눌러 순서를 확인해요</h2><div class="names" ${cols}>${A.map((a,k)=>`<button id="a${k}">${a.replace(' ','<br>')}</button>`).join('')}</div><svg viewBox="0 0 600 360" preserveAspectRatio="none" id="s" fill="none"><path d="${lines}" stroke="var(--sub)" stroke-width="3"/></svg><div class="names" ${cols}>${A.map((a,k)=>`<h2>${k+1}번</h2>`).join('')}</div><button onclick="order()">🔀 다시 섞기</button>`;
 A.forEach((a,k)=>$('a'+k).onclick=()=>{let c=k,d=`M${X[c]} 0`;rows.forEach((g,r)=>{d+=`V${y(r)}`;if(g==c)d+=`H${X[++c]}`;else if(g==c-1)d+=`H${X[--c]}`});const e=$('a'+k);e.disabled=true;$('s').insertAdjacentHTML('beforeend',`<path d="${d}V360" stroke="${C[k]}" stroke-width="7" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>`);$('s').lastElementChild.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:2500,easing:'ease-in-out'}).onfinish=()=>{e.innerHTML=a.split(' ')[0]+'<br>'+(c+1)+'번'}})}
 addEventListener('keydown',e=>{if(e.code=='Space'&&$('go')&&!dlg.open){e.preventDefault();toggle()}});
+let lock;async function awake(){try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch(e){}}
+addEventListener('click',awake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
 home();
 </script></body></html>
